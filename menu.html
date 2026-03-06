@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Ensures proper rendering on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPlanner - Plan Your Meals. Eat Smarter.</title>
+    
+    <!-- Google Fonts: Inter for body, Poppins for headings -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-text">NutriPlanner</span>
+            </a>
+            
+            <!-- Main navigation links -->
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#meals">Meals</a></li>
+                <li><a href="#calculator">Calculator</a></li>
+                <li><a href="#favorites">Favorites</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <!-- Desktop specific button -->
+            <a href="#meals" class="btn-primary desktop-btn">Explore Meals</a>
+            
+            <!-- Mobile hamburger menu (hidden on desktop) -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn"></button>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="home">
+        <!-- Background visual elements -->
+        <div class="hero-bg">
+            <div class="hero-bg-circle"></div>
+            <div class="hero-bg-circle"></div>
+            <div class="hero-bg-circle"></div>
+            <!-- Additional decorative yellow blobs -->
+            <div style="position: absolute; border-radius: 50%; filter: blur(60px); background: rgba(244, 196, 48, 0.25); width: 150px; height: 150px; top: 5%; right: 5%;"></div>
+            <div style="position: absolute; border-radius: 50%; filter: blur(70px); background: rgba(244, 196, 48, 0.2); width: 200px; height: 200px; bottom: 10%; right: 15%;"></div>
+            <div style="position: absolute; border-radius: 50%; filter: blur(50px); background: rgba(244, 196, 48, 0.3); width: 120px; height: 120px; top: 40%; right: 0%;"></div>
+            <div style="position: absolute; border-radius: 50%; filter: blur(80px); background: rgba(244, 196, 48, 0.15); width: 250px; height: 250px; top: 0%; right: 30%;"></div>
+            <div style="position: absolute; border-radius: 50%; filter: blur(60px); background: rgba(244, 196, 48, 0.2); width: 180px; height: 180px; bottom: 0%; right: 40%;"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <!-- Hero Text Content -->
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <span class="hero-badge-dot"></span>
+                        <span>Healthy Eating Made Simple</span>
+                    </div>
+                    
+                    <h1 class="hero-title">Plan Your Meals.<br><span>Eat Smarter.</span></h1>
+                    
+                    <p class="hero-subtitle">
+                        Healthy eating made simple with personalized meal suggestions 
+                        and nutrition insights. Discover delicious recipes tailored to your goals.
+                    </p>
+                    
+                    <div class="hero-buttons">
+                        <a href="#meals" class="btn-primary">Explore Meals</a>
+                        <a href="#categories" class="btn-secondary">View Categories</a>
+                    </div>
+                    
+                    <!-- Key statistics display -->
+                    <div class="hero-stats">
+                        <div class="stat-item"><h3>500+</h3><p>Healthy Recipes</p></div>
+                        <div class="stat-item"><h3>50K+</h3><p>Happy Users</p></div>
+                        <div class="stat-item"><h3>4.9</h3><p>User Rating</p></div>
+                    </div>
+                </div>
+                
+                <!-- Hero Image & Floating Cards -->
+                <div class="hero-image-wrapper">
+                    <div class="hero-image-ring"></div>
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Healthy meal bowl">
+                    </div>
+                    
+                    <!-- Floating UI cards for visual flair -->
+                    <div class="floating-card">
+                        <div class="floating-card-icon" style="background: #dcfce7;">🥗</div>
+                        <div class="floating-card-content"><p>Fresh</p><p>Organic</p></div>
+                    </div>
+                    
+                    <div class="floating-card">
+                        <div class="floating-card-icon" style="background: rgba(244, 196, 48, 0.2);">⚡</div>
+                        <div class="floating-card-content"><p>Energy</p><p>High Protein</p></div>
+                    </div>
+                    
+                    <div class="floating-card">
+                        <div class="floating-card-icon" style="background: #dcfce7;">🔥</div>
+                        <div class="floating-card-content"><p>Calories</p><p>350 kcal</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CATEGORIES SECTION ==================== -->
+    <section class="section" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Browse by <span>Category</span></h2>
+                <p class="section-subtitle">Explore our wide range of healthy meals organized by meal type.</p>
+            </div>
+            
+            <div class="categories-carousel">
+                <button class="carousel-btn prev" id="carouselPrev"></button>
+                <!-- Track holds the scrollable cards -->
+                <div class="categories-track" id="categoriesTrack"></div>
+                <button class="carousel-btn next" id="carouselNext"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEARCH & FILTER SECTION ==================== -->
+    <section class="section" id="calculator">
+        <div class="container">
+            <div class="search-filter-grid">
+                
+                <!-- Filter Panel -->
+                <div class="filter-panel">
+                    <div class="panel-header">
+                        <h3 class="panel-title">Search & Filter</h3>
+                        <button class="clear-filters" id="clearFiltersBtn" style="display: none;">Clear</button>
+                    </div>
+                    
+                    <div class="search-input-wrapper">
+                        <input type="text" class="search-input" id="searchInput" placeholder="Search meals, ingredients...">
+                    </div>
+                    
+                    <!-- Filter Grid Layout -->
+                    <div class="filter-grid">
+                        <div class="filter-group">
+                            <label class="filter-label">Diet Type</label>
+                            <select class="filter-select" id="dietTypeFilter">
+                                <option value="">All Types</option>
+                                <option value="Vegan">Vegan</option>
+                                <option value="Vegetarian">Vegetarian</option>
+                                <option value="Keto">Keto</option>
+                                <option value="Paleo">Paleo</option>
+                                <option value="Gluten-Free">Gluten-Free</option>
+                                <option value="High Protein">High Protein</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label class="filter-label">Meal Type</label>
+                            <select class="filter-select" id="mealTypeFilter">
+                                <option value="">All Meals</option>
+                                <option value="breakfast">Breakfast</option>
+                                <option value="lunch">Lunch</option>
+                                <option value="dinner">Dinner</option>
+                                <option value="snacks">Snacks</option>
+                                <option value="smoothies">Smoothies</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label class="filter-label">Min Calories</label>
+                            <input type="number" class="filter-select" id="caloriesMin" placeholder="0">
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label class="filter-label">Max Calories</label>
+                            <input type="number" class="filter-select" id="caloriesMax" placeholder="1000">
+                        </div>
+                        
+                        <div class="filter-group full-width">
+                            <label class="filter-label">Exclude Allergens</label>
+                            <select class="filter-select" id="allergenFilter">
+                                <option value="">None</option>
+                                <option value="Gluten">Gluten</option>
+                                <option value="Dairy">Dairy</option>
+                                <option value="Eggs">Eggs</option>
+                                <option value="Tree Nuts">Tree Nuts</option>
+                                <option value="Soy">Soy</option>
+                                <option value="Fish">Fish</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Calculator Panel -->
+                <div class="calculator-panel">
+                    <h3 class="panel-title">Nutrition Calculator</h3>
+                    
+                    <button class="add-ingredient-btn" id="toggleIngredientBtn">
+                        Add Ingredient
+                        <span style="font-size: 0.9em; color: #888; display: block;">(Click to show ingredients)</span>
+                    </button>
+                    
+                    <!-- Dropdown populated by JS -->
+                    <div class="ingredient-dropdown" id="ingredientDropdown"></div>
+                    
+                    <div class="ingredient-list" id="calculatorIngredients">
+                        <p style="text-align: center; color: #9ca3af; padding: 2rem 0;">Add ingredients to calculate nutrition</p>
+                    </div>
+                    
+                    <!-- Totals display (hidden by default) -->
+                    <div class="nutrition-totals" id="nutritionTotals" style="display: none;">
+                        <h4>Total Nutrition</h4>
+                        <div class="nutrition-grid">
+                            <div class="nutrition-item calories"><p>Calories</p><p id="totalCalories">0</p></div>
+                            <div class="nutrition-item protein"><p>Protein</p><p id="totalProtein">0g</p></div>
+                            <div class="nutrition-item carbs"><p>Carbs</p><p id="totalCarbs">0g</p></div>
+                            <div class="nutrition-item fats"><p>Fats</p><p id="totalFats">0g</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MEALS SECTION ==================== -->
+    <section class="section" id="meals">
+        <div class="container">
+            <div class="meals-header">
+                <div>
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 0.5rem;">Our <span>Meal Collection</span></h2>
+                    <p style="color: #666;" id="mealCount">12 delicious and healthy recipes</p>
+                </div>
+                <div class="active-filters" id="activeFilters"></div>
+            </div>
+            <!-- Grid populated by JS -->
+            <div class="meals-grid" id="mealsGrid"></div>
+        </div>
+    </section>
+
+    <!-- ==================== SAVED MEALS SECTION ==================== -->
+    <section class="section" id="favorites">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Your <span>Saved Meals</span></h2>
+                <p class="section-subtitle" id="favoritesSubtitle">Start saving your favorite meals for quick access</p>
+            </div>
+            <div class="meals-grid" id="favoritesGrid"></div>
+        </div>
+    </section>
+
+    <!-- ==================== FEEDBACK SECTION ==================== -->
+    <section class="section" id="feedback">
+        <div class="container">
+            <div class="feedback-grid" style="position: relative;">
+                
+                <!-- Decorative Background -->
+                <div style="position: absolute; border-radius: 50%; filter: blur(60px); background: rgba(244, 196, 48, 0.25); width: 200px; height: 200px; top: 10%; left: 5%; z-index: 0;"></div>
+                <div style="position: absolute; border-radius: 50%; filter: blur(50px); background: rgba(244, 196, 48, 0.3); width: 150px; height: 150px; bottom: 10%; right: 10%; z-index: 0;"></div>
+                <div style="position: absolute; border-radius: 50%; filter: blur(70px); background: rgba(244, 196, 48, 0.2); width: 180px; height: 180px; top: 50%; left: 40%; z-index: 0;"></div>
+
+                <div class="feedback-illustration" style="position: relative; z-index: 1;">
+                    <div class="illustration-circle"></div>
+                    <div class="illustration-circle"></div>
+                    
+                    <div class="illustration-card">
+                        <div class="illustration-icon"></div>
+                        <h3>We Value Your Feedback</h3>
+                        <p style="text-align: center; color: #666; font-size: 0.875rem;">Help us improve NutriPlanner by sharing your experience</p>
+                    </div>
+                </div>
+                
+                <!-- Feedback Form -->
+                <div class="feedback-form" style="position: relative; z-index: 1;">
+                    <h3>Share Your Feedback</h3>
+                    <p>Rate your experience and let us know how we can improve</p>
+                    
+                    <form id="feedbackForm">
+                        <div class="form-group">
+                            <label class="form-label">How would you rate your experience?</label>
+                            <div class="star-rating" id="starRating">
+                                <button type="button" class="star-btn" data-rating="1">☆</button>
+                                <button type="button" class="star-btn" data-rating="2">☆</button>
+                                <button type="button" class="star-btn" data-rating="3">☆</button>
+                                <button type="button" class="star-btn" data-rating="4">☆</button>
+                                <button type="button" class="star-btn" data-rating="5">☆</button>
+                            </div>
+                            <p class="rating-text" id="ratingText">Select a rating</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Your Feedback (Optional)</label>
+                            <textarea class="form-textarea" id="feedbackMessage" placeholder="Tell us what you liked or how we can improve..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn" id="feedbackSubmitBtn" disabled>Submit Feedback</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Contact <span>Us</span></h2>
+                <p class="section-subtitle">Have questions or need support? We're here to help.</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div>
+                    <div class="contact-info-grid">
+                        <!-- Contact Cards -->
+                        <div class="contact-card">
+                            <div class="contact-icon"><img src="https://img.icons8.com/ios-filled/50/1a5d3c/new-post.png" alt="Email Icon" style="width:32px;height:32px;"></div>
+                            <h4>Email Us</h4>
+                            <p>aptechcomputer.com</p>
+                            <p>We'll respond within 24 hours</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-icon"><img src="https://img.icons8.com/ios-filled/50/1a5d3c/phone.png" alt="Phone Icon" style="width:32px;height:32px;"></div>
+                            <h4>Call Us</h4>
+                            <p>09021043562</p>
+                            <p>Mon-Fri from 8am to 5pm</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-icon"><img src="https://img.icons8.com/ios-filled/50/1a5d3c/marker.png" alt="Location Icon" style="width:32px;height:32px;"></div>
+                            <h4>Visit Us</h4>
+                            <p>22 Quarry Rd, Ibara, Abeokuta</p>
+                            <p>111102, Ogun State</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-icon"><img src="https://img.icons8.com/ios-filled/50/1a5d3c/clock.png" alt="Clock Icon" style="width:32px;height:32px;"></div>
+                            <h4>Working Hours</h4>
+                            <p>Monday - Friday</p>
+                            <p>8:00 AM - 5:00 PM PST</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Google Maps Embed -->
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3958.9105052836717!2d3.3256565750574207!3d7.136347392867726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103a4c6fc3130c2b%3A0x85cfc1734f8026f5!2sAptech!5e0!3m2!1sen!2sng!4v1772542037983!5m2!1sen!2sng" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="contact-form-wrapper">
+                    <h3>Send us a Message</h3>
+                    <p>Fill out the form below and we'll get back to you shortly.</p>
+                    
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Your Name</label>
+                                <input type="text" class="form-input" id="contactName" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-input" id="contactEmail" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Subject</label>
+                            <input type="text" class="form-input" id="contactSubject" placeholder="How can we help?" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-textarea" id="contactMessage" placeholder="Tell us more about your inquiry..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn" id="contactSubmitBtn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="footer-logo-text">NutriPlanner</span>
+                    </div>
+                    <p>Healthy eating made simple with personalized meal suggestions and nutrition insights.</p>
+                    
+                    <!-- Social Links -->
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <img src="https://img.icons8.com/ios-filled/32/ffffff/facebook-new.png" alt="Facebook" style="width:24px;height:24px;">
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <img src="https://img.icons8.com/ios-filled/32/ffffff/twitter.png" alt="Twitter" style="width:24px;height:24px;">
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <img src="https://img.icons8.com/ios-filled/32/ffffff/instagram-new.png" alt="Instagram" style="width:24px;height:24px;">
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <img src="https://img.icons8.com/ios-filled/32/ffffff/linkedin.png" alt="LinkedIn" style="width:24px;height:24px;">
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#meals">Features</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#calculator">Calculator</a></li>
+                        <li><a href="#favorites">Favorites</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Stay Updated</h4>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 0.875rem; margin-bottom: 1rem;">Subscribe to our newsletter for healthy recipes and tips.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" class="newsletter-input" placeholder="Your email" required>
+                        <button type="submit" class="newsletter-btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p>© 2024 NutriPlanner. All rights reserved.</p>
+                    <p>Made with ❤️ for healthy living</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALS ==================== -->
+    <!-- Meal Detail Modal -->
+    <div class="modal-overlay" id="mealModal">
+        <div class="modal" onclick="event.stopPropagation()">
+            <button class="modal-close" id="modalCloseBtn"></button>
+            <!-- Content injected by JS -->
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
